@@ -1,396 +1,225 @@
 <!doctype html>
-<html lang="az">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ToolBazaar | 128 AI Alət</title>
+  <meta name="description" content="Explore a curated directory of more than 160 AI tools for writing, coding, design, video, research, productivity, and more." />
+  <title>ToolBazaar | 160+ AI Tools Directory</title>
   <style>
+    :root { color-scheme: dark; --bg: #07111d; --panel: #0e1a2c; --line: #1e2f4a; --muted: #a3bfd9; --accent: #5eead4; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #07111d; color: #edf6ff; line-height: 1.5; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: #edf6ff; line-height: 1.5; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, calc(100% - 28px)); margin: 0 auto; }
+    .container { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
     header { position: sticky; top: 0; z-index: 20; background: #06111d; border-bottom: 1px solid #1e293b; padding: 14px 0; }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand { font-weight: 800; font-size: 1.1rem; }
-    .nav-links { display: flex; gap: 14px; color: #a3bfd9; font-size: 0.9rem; }
-    .lang-select { background: #0d1a2b; color: #fff; border: 1px solid #334155; border-radius: 20px; padding: 6px 12px; font-weight: 700; }
-    .btn { display: inline-block; padding: 10px 16px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; }
-    .btn-primary { background: #5eead4; color: #07111d; }
-    .btn-secondary { background: #132238; color: #fff; border: 1px solid #263854; }
-    .hero { padding: 48px 0 24px; }
-    h1 { margin: 0 0 12px; font-size: 2.3rem; }
-    .hero p { color: #a3bfd9; max-width: 600px; margin: 0 0 20px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-    section { padding: 32px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .section-head h2 { margin: 0; font-size: 1.6rem; }
-    .section-head p { margin: 0; color: #a3bfd9; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: .04em; }
+    .nav-links { display: flex; gap: 18px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .email:hover { color: var(--accent); }
+    .hero { padding: 64px 0 34px; }
+    .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; }
+    h1 { margin: 8px 0 12px; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.1; }
+    .hero p { color: var(--muted); max-width: 700px; margin: 0 0 22px; font-size: 1.05rem; }
+    .btn { display: inline-block; padding: 11px 17px; border-radius: 22px; font-weight: 700; font-size: .92rem; }
+    .btn-primary { background: var(--accent); color: #07111d; }
+    .btn-secondary { background: #132238; border: 1px solid #263854; }
+    section { padding: 30px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: 1.7rem; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .catalog-controls { display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 14px; margin-bottom: 16px; }
+    .search { width: 100%; background: #0d1a2b; color: #edf6ff; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; font: inherit; }
+    .search:focus, .cat-btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .category-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .cat-btn { background: #111e32; color: #a3bfd9; border: 1px solid #233552; border-radius: 20px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
-    .cat-btn.active { background: #5eead4; color: #07111d; border-color: #5eead4; }
+    .cat-btn { background: #111e32; color: var(--muted); border: 1px solid #233552; border-radius: 20px; padding: 7px 13px; cursor: pointer; font: inherit; font-size: .86rem; }
+    .cat-btn.active { background: var(--accent); color: #07111d; border-color: var(--accent); font-weight: 700; }
     .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-    .tool-item, .course-card, .contact-box { background: #0e1a2c; border: 1px solid #1e2f4a; border-radius: 14px; padding: 16px; }
-    .tool-item { display: flex; flex-direction: column; justify-content: space-between; }
-    .tool-item:hover { border-color: #5eead4; }
+    .tool-item, .course-card, .contact-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .tool-item { min-height: 155px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .15s, transform .15s; }
+    .tool-item:hover { border-color: var(--accent); transform: translateY(-2px); }
     .meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .meta h3, .course-card h3 { margin: 0; font-size: 1rem; }
-    .badge { background: #163042; color: #5eead4; border-radius: 12px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; }
-    .tool-item p, .course-card p { color: #a3bfd9; font-size: 0.88rem; margin: 0 0 12px; }
-    .tool-foot { display: flex; justify-content: space-between; color: #8ba8c7; font-size: 0.78rem; border-top: 1px solid #1b2b44; padding-top: 8px; }
-    .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .badge { background: #163042; color: var(--accent); border-radius: 12px; padding: 3px 8px; font-size: .7rem; font-weight: 700; white-space: nowrap; }
+    .tool-item p, .course-card p { color: var(--muted); font-size: .88rem; margin: 0 0 12px; }
+    .tool-foot { color: #8ba8c7; font-size: .78rem; border-top: 1px solid #1b2b44; padding-top: 9px; }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .price { font-weight: 700; margin-bottom: 8px; }
-    .enroll-link { color: #5eead4; font-weight: 700; font-size: 0.88rem; }
+    .email { color: var(--accent); font-weight: 700; }
     .contact-box { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .email-pill { color: #5eead4; font-weight: 700; font-size: 1.05rem; }
-    footer.site-footer { border-top: 1px solid #1e293b; padding: 24px 0 40px; color: #8ba8c7; }
+    footer { border-top: 1px solid #1e293b; padding: 24px 0 40px; color: #8ba8c7; }
+    .empty { color: var(--muted); padding: 24px 0; }
+    @media (max-width: 650px) { .catalog-controls { grid-template-columns: 1fr; } .nav-links { gap: 12px; flex-wrap: wrap; } .hero { padding-top: 44px; } }
   </style>
 </head>
 <body>
-
 <header>
   <div class="container nav">
     <a href="#top" class="brand">TOOLBAZAAR</a>
-    <nav class="nav-links">
-      <a id="navCatalog" href="#catalog">Kataloq</a>
-      <a id="navCourses" href="#courses">Kurslar</a>
-      <a id="navExtra" href="#extra">Əlavə</a>
-      <a id="navContact" href="#contact">Əlaqə</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#catalog">AI Tools</a>
+      <a href="#courses">English Courses</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <div>
-      <select id="langSelect" class="lang-select">
-        <option value="az">AZ</option>
-        <option value="ru">RU</option>
-        <option value="en">EN</option>
-        <option value="es">ES</option>
-        <option value="zh">ZH</option>
-        <option value="tr">TR</option>
-      </select>
-    </div>
   </div>
 </header>
-
 <main id="top">
   <section class="hero">
     <div class="container">
-      <h1 id="heroTitle">128 AI alət kataloqu</h1>
-      <p id="heroDesc">Kateqoriya üzrə seçin, 35 əlavə alətə və kurslara baxın.</p>
-      <div class="cta-row">
-        <a id="ctaCatalog" class="btn btn-primary" href="#catalog">128 alətə bax</a>
-        <a id="ctaCourses" class="btn btn-secondary" href="#courses">İngilis dili kursları</a>
-        <a class="btn btn-secondary" href="mailto:yurdkredit@gmail.com">yurdkredit@gmail.com</a>
-      </div>
+      <div class="eyebrow">Discover useful AI</div>
+      <h1>Find the right AI tool for your next idea</h1>
+      <p>Browse a curated directory of more than 160 AI tools. Search by name or filter by category to find tools for writing, coding, design, video, research, and everyday work.</p>
+      <a class="btn btn-primary" href="#catalog">Explore the directory</a>
+      <a class="btn btn-secondary" href="#courses">View English courses</a>
     </div>
   </section>
 
   <section id="catalog">
     <div class="container">
       <div class="section-head">
-        <h2 id="catalogHeading">128 AI alət kataloqu</h2>
-        <p id="catalogSummary">128 alət</p>
+        <div><h2>AI Tools Directory</h2><p>Visit each tool's website to learn more about its features and availability.</p></div>
+        <p id="catalogSummary" aria-live="polite"></p>
       </div>
-      <div id="categoryFilter" class="category-bar"></div>
+      <div class="catalog-controls">
+        <input id="toolSearch" class="search" type="search" placeholder="Search tools, categories, or keywords..." aria-label="Search AI tools" />
+      </div>
+      <div id="categoryFilter" class="category-bar" aria-label="Filter tools by category"></div>
       <div id="toolGrid" class="tool-grid"></div>
+      <p id="emptyState" class="empty" hidden>No tools match your search. Try another keyword or category.</p>
     </div>
   </section>
 
   <section id="courses">
     <div class="container">
-      <div class="section-head">
-        <h2 id="coursesHeading">İngilis dili kursları</h2>
-        <p id="coursesSub">Başlanğıc, orta və biznes səviyyələri</p>
-      </div>
+      <div class="section-head"><div><h2>English Courses</h2><p>Practical classes for different goals and experience levels.</p></div></div>
       <div class="courses-grid">
-        <article class="course-card">
-          <h3>Beginner English</h3>
-          <p id="c1">Əsas danışıq, gündəlik ifadələr və qrammatika.</p>
-          <div class="price">120 AZN / <span class="mw">ay</span></div>
-          <a class="enroll-link" href="mailto:yurdkredit@gmail.com?subject=Beginner">yurdkredit@gmail.com</a>
-        </article>
-        <article class="course-card">
-          <h3>Intermediate English</h3>
-          <p id="c2">Dinləmə, oxu, yazı və sərbəst ünsiyyət.</p>
-          <div class="price">180 AZN / <span class="mw">ay</span></div>
-          <a class="enroll-link" href="mailto:yurdkredit@gmail.com?subject=Intermediate">yurdkredit@gmail.com</a>
-        </article>
-        <article class="course-card">
-          <h3>Business English</h3>
-          <p id="c3">İş görüşləri, e-poçt və biznes ünsiyyəti.</p>
-          <div class="price">240 AZN / <span class="mw">ay</span></div>
-          <a class="enroll-link" href="mailto:yurdkredit@gmail.com?subject=Business">yurdkredit@gmail.com</a>
-        </article>
+        <article class="course-card"><h3>Beginner English</h3><p>Build confidence with everyday conversation, useful phrases, and essential grammar.</p><div class="price">120 AZN / month</div><a class="email" href="mailto:yurdkredit@gmail.com?subject=Beginner%20English">Ask about this course</a></article>
+        <article class="course-card"><h3>Intermediate English</h3><p>Improve listening, reading, writing, vocabulary, and fluency for daily communication.</p><div class="price">180 AZN / month</div><a class="email" href="mailto:yurdkredit@gmail.com?subject=Intermediate%20English">Ask about this course</a></article>
+        <article class="course-card"><h3>Business English</h3><p>Practice professional communication, meetings, emails, and presentations.</p><div class="price">240 AZN / month</div><a class="email" href="mailto:yurdkredit@gmail.com?subject=Business%20English">Ask about this course</a></article>
       </div>
-    </div>
-  </section>
-
-  <section id="extra">
-    <div class="container">
-      <div class="section-head">
-        <h2 id="extraHeading">35 əlavə AI alət</h2>
-        <p id="extraSub">Seçilmiş alətlər</p>
-      </div>
-      <div id="extraGrid" class="tool-grid"></div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <div>
-          <h3 id="contactTitle">Əlaqə</h3>
-          <p id="contactDesc">Suallar və kurslar üçün e-poçt yazın.</p>
-        </div>
-        <a class="email-pill" href="mailto:yurdkredit@gmail.com">yurdkredit@gmail.com</a>
-      </div>
-    </div>
+    <div class="container"><div class="contact-box"><div><h2>Get in touch</h2><p>Questions about the directory or English courses? Send us an email.</p></div><a class="email" href="mailto:yurdkredit@gmail.com">yurdkredit@gmail.com</a></div></div>
   </section>
 </main>
-
-<footer class="site-footer">
-  <div class="container">2026 ToolBazaar - yurdkredit@gmail.com</div>
-</footer>
-
+<footer><div class="container">&copy; 2026 ToolBazaar · <a href="mailto:yurdkredit@gmail.com">yurdkredit@gmail.com</a></div></footer>
 <script>
-var CATS = ['all', 'writing', 'code', 'design', 'video', 'research', 'music', 'marketing', 'sales', 'productivity'];
+  const categories = {
+    "Writing & Chat": [
+      ["ChatGPT", "chatgpt.com"], ["Claude", "claude.ai"], ["Google Gemini", "gemini.google.com"], ["Poe", "poe.com"], ["Grammarly", "grammarly.com"],
+      ["QuillBot", "quillbot.com"], ["Wordtune", "wordtune.com"], ["Rytr", "rytr.me"], ["NovelAI", "novelai.net"], ["Sudowrite", "sudowrite.com"],
+      ["Writer", "writer.com"], ["HyperWrite", "hyperwriteai.com"], ["TextCortex", "textcortex.com"], ["DeepSeek", "deepseek.com"], ["Mistral Le Chat", "chat.mistral.ai"],
+      ["Grok", "grok.com"], ["Meta AI", "meta.ai"], ["Pi", "pi.ai"], ["Cohere", "cohere.com"], ["Jasper", "jasper.ai"]
+    ],
+    "Coding & Development": [
+      ["GitHub Copilot", "github.com/features/copilot"], ["Cursor", "cursor.com"], ["Windsurf", "windsurf.com"], ["Tabnine", "tabnine.com"], ["Replit", "replit.com"],
+      ["Google Colab", "colab.research.google.com"], ["Aider", "aider.chat"], ["Continue", "continue.dev"], ["Cline", "cline.bot"], ["CodeRabbit", "coderabbit.ai"],
+      ["Blackbox AI", "blackbox.ai"], ["Amazon Q Developer", "aws.amazon.com/q/developer"], ["Sourcegraph Cody", "sourcegraph.com/cody"], ["Hugging Face", "huggingface.co"], ["LlamaIndex", "llamaindex.ai"],
+      ["Bolt", "bolt.new"], ["Lovable", "lovable.dev"], ["v0", "v0.dev"], ["Devin", "devin.ai"], ["Qodo", "qodo.ai"]
+    ],
+    "Image & Design": [
+      ["Midjourney", "midjourney.com"], ["DALL·E", "openai.com"], ["Adobe Firefly", "firefly.adobe.com"], ["Stable Diffusion", "stability.ai"], ["Canva Magic Studio", "canva.com"],
+      ["Leonardo AI", "leonardo.ai"], ["Ideogram", "ideogram.ai"], ["Playground", "playground.com"], ["Photoroom", "photoroom.com"], ["remove.bg", "remove.bg"],
+      ["NightCafe", "creator.nightcafe.studio"], ["Lexica", "lexica.art"], ["Dream by WOMBO", "dream.ai"], ["Fotor", "fotor.com"], ["Pixelcut", "pixelcut.ai"],
+      ["Picsart", "picsart.com"], ["Looka", "looka.com"], ["LogoAI", "logoai.com"], ["Brandmark", "brandmark.io"], ["Krea AI", "krea.ai"]
+    ],
+    "Video & Animation": [
+      ["Runway", "runwayml.com"], ["Pika", "pika.art"], ["HeyGen", "heygen.com"], ["Synthesia", "synthesia.io"], ["Descript", "descript.com"],
+      ["VEED", "veed.io"], ["OpusClip", "opus.pro"], ["Captions", "captions.ai"], ["CapCut", "capcut.com"], ["InVideo AI", "invideo.io"],
+      ["Fliki", "fliki.ai"], ["Lumen5", "lumen5.com"], ["Loom AI", "loom.com"], ["Kling AI", "klingai.com"], ["Luma AI", "lumalabs.ai"]
+    ],
+    "Research & Knowledge": [
+      ["Perplexity", "perplexity.ai"], ["Elicit", "elicit.com"], ["Consensus", "consensus.app"], ["NotebookLM", "notebooklm.google.com"], ["Semantic Scholar", "semanticscholar.org"],
+      ["Khanmigo", "khanacademy.org"], ["Julius AI", "julius.ai"], ["Scite", "scite.ai"], ["ResearchRabbit", "researchrabbit.ai"], ["Explainpaper", "explainpaper.com"],
+      ["Connected Papers", "connectedpapers.com"], ["Consensus Meter", "consensus.app"], ["Wolfram|Alpha", "wolframalpha.com"], ["ChatPDF", "chatpdf.com"], ["Humata", "humata.ai"]
+    ],
+    "Audio & Music": [
+      ["Suno", "suno.com"], ["Udio", "udio.com"], ["AIVA", "aiva.ai"], ["Soundraw", "soundraw.io"], ["ElevenLabs", "elevenlabs.io"],
+      ["Murf", "murf.ai"], ["Krisp", "krisp.ai"], ["Adobe Podcast", "podcast.adobe.com"], ["LALAL.AI", "lalal.ai"], ["Auphonic", "auphonic.com"],
+      ["Resemble AI", "resemble.ai"], ["PlayHT", "play.ht"]
+    ],
+    "Productivity & Meetings": [
+      ["Notion AI", "notion.so"], ["Otter.ai", "otter.ai"], ["Zapier", "zapier.com"], ["Fireflies.ai", "fireflies.ai"], ["ClickUp AI", "clickup.com"],
+      ["Asana Intelligence", "asana.com"], ["Trello", "trello.com"], ["Slack AI", "slack.com"], ["monday.com AI", "monday.com"], ["Todoist", "todoist.com"],
+      ["Evernote", "evernote.com"], ["Airtable AI", "airtable.com"], ["Miro AI", "miro.com"], ["Motion", "usemotion.com"], ["Shortwave", "shortwave.com"],
+      ["Poised", "poised.com"], ["Reclaim", "reclaim.ai"], ["Mem", "mem.ai"], ["Taskade", "taskade.com"], ["Bardeen", "bardeen.ai"]
+    ],
+    "Marketing & SEO": [
+      ["Copy.ai", "copy.ai"], ["Writesonic", "writesonic.com"], ["Frase", "frase.io"], ["HubSpot AI", "hubspot.com"], ["Anyword", "anyword.com"],
+      ["Persado", "persado.com"], ["Outranking", "outranking.io"], ["GrowthBar", "growthbarseo.com"], ["Semrush", "semrush.com"], ["Surfer", "surferseo.com"],
+      ["MarketMuse", "marketmuse.com"], ["Ocoya", "ocoya.com"], ["Predis.ai", "predis.ai"], ["AdCreative.ai", "adcreative.ai"], ["Brand24", "brand24.com"]
+    ],
+    "Sales & Customer Support": [
+      ["Intercom Fin", "intercom.com"], ["Zendesk AI", "zendesk.com"], ["Outreach", "outreach.io"], ["Clay", "clay.com"], ["Apollo.io", "apollo.io"],
+      ["Gong", "gong.io"], ["Lavender", "lavender.ai"], ["Salesforce Einstein", "salesforce.com"], ["Drift", "drift.com"], ["Freshworks Freddy AI", "freshworks.com"],
+      ["Tidio Lyro", "tidio.com"], ["Regie.ai", "regie.ai"], ["Warmly", "warmly.ai"], ["Sybill", "sybill.ai"], ["Dialpad AI", "dialpad.com"]
+    ],
+    "Education & Learning": [
+      ["Duolingo Max", "duolingo.com"], ["Quizlet", "quizlet.com"], ["Khan Academy", "khanacademy.org"], ["Socratic", "socratic.org"], ["Photomath", "photomath.com"],
+      ["Gradescope", "gradescope.com"], ["MagicSchool", "magicschool.ai"], ["Course Hero", "coursehero.com"], ["Studyable", "studyable.app"], ["Quizizz", "quizizz.com"],
+      ["Speak", "speak.com"], ["ELSA Speak", "elsaspeak.com"]
+    ]
+  };
 
-// Hər kateqoriya üçün [ad, sayt] siyahısı (cəmi 128 alət)
-var BY_CAT = {
-  writing: [
-    ['ChatGPT','chatgpt.com'],['Claude','claude.ai'],['Gemini','gemini.google.com'],['Poe','poe.com'],
-    ['Grammarly','grammarly.com'],['QuillBot','quillbot.com'],['Wordtune','wordtune.com'],['Rytr','rytr.me'],
-    ['NovelAI','novelai.net'],['Sudowrite','sudowrite.com'],['Writer','writer.com'],['Flowrite','flowrite.com'],
-    ['HyperWrite','hyperwriteai.com'],['TextCortex','textcortex.com'],['Microsoft Copilot','copilot.microsoft.com'],
-    ['Bing AI','bing.com'],['DeepSeek','chat.deepseek.com'],['Mistral','chat.mistral.ai'],['Grok','grok.com'],
-    ['Meta AI','meta.ai'],['Pi','pi.ai'],['Cohere','cohere.com']
-  ],
-  code: [
-    ['GitHub Copilot','github.com/features/copilot'],['Cursor','cursor.com'],['Codeium','codeium.com'],
-    ['Tabnine','tabnine.com'],['Replit AI','replit.com'],['Google Colab','colab.research.google.com'],
-    ['Aider','aider.chat'],['Continue','continue.dev'],['Cline','cline.bot'],['CodeRabbit','coderabbit.ai'],
-    ['Blackbox AI','blackbox.ai'],['Amazon Q','aws.amazon.com/q/developer'],['Cody','sourcegraph.com/cody'],
-    ['Hugging Face','huggingface.co'],['LlamaIndex','llamaindex.ai'],['Windsurf','windsurf.com'],['Bolt','bolt.new']
-  ],
-  design: [
-    ['Midjourney','midjourney.com'],['DALL-E 3','openai.com/index/dall-e-3'],['Stable Diffusion','stability.ai'],
-    ['Canva AI','canva.com'],['Adobe Firefly','adobe.com/products/firefly.html'],['Leonardo AI','leonardo.ai'],
-    ['Ideogram','ideogram.ai'],['Playground AI','playground.com'],['Deep Dream','deepdreamgenerator.com'],
-    ['Photoroom','photoroom.com'],['Remove.bg','remove.bg'],['NightCafe','creator.nightcafe.studio'],
-    ['Lexica','lexica.art'],['Dream WOMBO','dream.ai'],['Fotor','fotor.com'],['Pixelcut','pixelcut.ai'],
-    ['Picsart','picsart.com'],['Looka','looka.com'],['Logo AI','logoai.com'],['Brandmark','brandmark.io'],
-    ['Tome','tome.app'],['Gamma','gamma.app'],['Beautiful.ai','beautiful.ai'],['Prezi AI','prezi.com'],
-    ['Tinywow','tinywow.com']
-  ],
-  video: [
-    ['Runway','runwayml.com'],['Pika','pika.art'],['HeyGen','heygen.com'],['Synthesia','synthesia.io'],
-    ['Descript','descript.com'],['Veed','veed.io'],['OpusClip','opus.pro'],['Captions','captions.ai'],
-    ['CapCut','capcut.com'],['Magisto','magisto.com'],['Mango AI','mangoanimate.com'],['InVideo','invideo.io'],
-    ['Fliki','fliki.ai'],['Lumen5','lumen5.com'],['Loom AI','loom.com']
-  ],
-  research: [
-    ['Perplexity','perplexity.ai'],['Elicit','elicit.com'],['Consensus','consensus.app'],
-    ['NotebookLM','notebooklm.google.com'],['Semantic Scholar','semanticscholar.org'],
-    ['Khanmigo','khanmigo.ai'],['Julius AI','julius.ai'],['Scite','scite.ai']
-  ],
-  music: [
-    ['Suno','suno.com'],['Udio','udio.com'],['AIVA','aiva.ai'],['Soundraw','soundraw.io'],
-    ['ElevenLabs','elevenlabs.io'],['Murf','murf.ai'],['Krisp','krisp.ai']
-  ],
-  marketing: [
-    ['Jasper','jasper.ai'],['Copy.ai','copy.ai'],['Writesonic','writesonic.com'],['Frase','frase.io'],
-    ['HubSpot AI','hubspot.com'],['Anyword','anyword.com'],['Persado','persado.com'],
-    ['Outranking','outranking.io'],['GrowthBar','growthbarseo.com'],['Semrush','semrush.com']
-  ],
-  sales: [
-    ['Intercom Fin','intercom.com'],['Zendesk AI','zendesk.com'],['Outreach','outreach.io'],
-    ['Clay','clay.com'],['Apollo','apollo.io'],['Gong','gong.io'],['Lavender','lavender.ai']
-  ],
-  productivity: [
-    ['Notion AI','notion.so'],['Otter.ai','otter.ai'],['Zapier AI','zapier.com'],['Fireflies.ai','fireflies.ai'],
-    ['ClickUp AI','clickup.com'],['Asana AI','asana.com'],['Trello AI','trello.com'],['Slack AI','slack.com'],
-    ['Monday AI','monday.com'],['Todoist AI','todoist.com'],['Evernote AI','evernote.com'],
-    ['Airtable AI','airtable.com'],['Miro AI','miro.com'],['Motion','usemotion.com'],
-    ['Shortwave','shortwave.com'],['Poised','poised.com'],['Reclaim','reclaim.ai']
-  ]
-};
+  const descriptions = {
+    "Writing & Chat": "AI assistants and writing tools for drafting, editing, and brainstorming.",
+    "Coding & Development": "AI support for coding, software development, and developer workflows.",
+    "Image & Design": "Create, edit, or enhance images and visual designs with AI.",
+    "Video & Animation": "AI tools for generating, editing, and producing video content.",
+    "Research & Knowledge": "Explore information, papers, data, and documents with AI assistance.",
+    "Audio & Music": "Create, edit, transcribe, or enhance audio and music with AI.",
+    "Productivity & Meetings": "AI features for planning, collaboration, notes, and everyday work.",
+    "Marketing & SEO": "Tools for marketing content, campaign creation, and search optimization.",
+    "Sales & Customer Support": "AI tools for sales teams, customer service, and business communication.",
+    "Education & Learning": "AI-powered tools to support teaching, studying, and language learning."
+  };
 
-var TEXT = {
-  az: {
-    navCatalog: 'Kataloq', navCourses: 'Kurslar', navExtra: 'Əlavə', navContact: 'Əlaqə',
-    heroTitle: '128 AI alət kataloqu',
-    heroDesc: 'Kateqoriya üzrə seçin, 35 əlavə alətə və kurslara baxın.',
-    ctaCatalog: '128 alətə bax', ctaCourses: 'İngilis dili kursları',
-    catalogHeading: '128 AI alət kataloqu',
-    coursesHeading: 'İngilis dili kursları',
-    coursesSub: 'Başlanğıc, orta və biznes səviyyələri',
-    c1: 'Əsas danışıq, gündəlik ifadələr və qrammatika.',
-    c2: 'Dinləmə, oxu, yazı və sərbəst ünsiyyət.',
-    c3: 'İş görüşləri, e-poçt və biznes ünsiyyəti.',
-    mw: 'ay', extraHeading: '35 əlavə AI alət', extraSub: 'Seçilmiş alətlər',
-    contactTitle: 'Əlaqə', contactDesc: 'Suallar və kurslar üçün e-poçt yazın.',
-    desc: 'Rəsmi AI platformasına birbaşa keçid.',
-    prices: ['Freemium', 'Abunə', 'Açıq'],
-    cats: { all: 'Hamısı', writing: 'Yazı', code: 'Kod', design: 'Dizayn', video: 'Video', research: 'Araşdırma', music: 'Musiqi', marketing: 'Marketinq', sales: 'Satış', productivity: 'Produktivlik' }
-  },
-  ru: {
-    navCatalog: 'Каталог', navCourses: 'Курсы', navExtra: 'Доп.', navContact: 'Контакты',
-    heroTitle: 'Каталог 128 ИИ-инструментов',
-    heroDesc: 'Выбирайте по категориям, смотрите 35 доп. сервисов и курсы.',
-    ctaCatalog: '128 инструментов', ctaCourses: 'Курсы английского',
-    catalogHeading: 'Каталог 128 ИИ-инструментов',
-    coursesHeading: 'Курсы английского языка',
-    coursesSub: 'Начальный, средний и бизнес-уровень',
-    c1: 'Базовая речь, фразы и грамматика.',
-    c2: 'Аудирование, чтение, письмо и речь.',
-    c3: 'Деловые встречи, письма и презентации.',
-    mw: 'мес.', extraHeading: '35 дополнительных ИИ', extraSub: 'Избранные инструменты',
-    contactTitle: 'Контакты', contactDesc: 'Пишите на почту по вопросам и курсам.',
-    desc: 'Прямой переход на официальный сайт.',
-    prices: ['Freemium', 'Подписка', 'Открытый'],
-    cats: { all: 'Все', writing: 'Тексты', code: 'Код', design: 'Дизайн', video: 'Видео', research: 'Поиск', music: 'Музыка', marketing: 'Маркетинг', sales: 'Продажи', productivity: 'Работа' }
-  },
-  en: {
-    navCatalog: 'Catalog', navCourses: 'Courses', navExtra: 'Extra', navContact: 'Contact',
-    heroTitle: '128 AI Tools Directory',
-    heroDesc: 'Filter by category, explore 35 extra tools and English courses.',
-    ctaCatalog: 'Browse 128 tools', ctaCourses: 'English courses',
-    catalogHeading: '128 AI Tools Directory',
-    coursesHeading: 'English Courses',
-    coursesSub: 'Beginner, intermediate, and business levels',
-    c1: 'Core speaking, daily phrases, and grammar.',
-    c2: 'Listening, reading, writing, and fluency.',
-    c3: 'Business meetings, emails, and presentations.',
-    mw: 'mo', extraHeading: '35 Additional AI Tools', extraSub: 'Featured tools',
-    contactTitle: 'Contact', contactDesc: 'Email us for inquiries and courses.',
-    desc: 'Direct link to official AI website.',
-    prices: ['Freemium', 'Paid', 'Open'],
-    cats: { all: 'All', writing: 'Writing', code: 'Code', design: 'Design', video: 'Video', research: 'Research', music: 'Music', marketing: 'Marketing', sales: 'Sales', productivity: 'Productivity' }
-  },
-  es: {
-    navCatalog: 'Catálogo', navCourses: 'Cursos', navExtra: 'Extra', navContact: 'Contacto',
-    heroTitle: 'Directorio de 128 herramientas IA',
-    heroDesc: 'Filtra por categoría, mira 35 herramientas extra y cursos.',
-    ctaCatalog: 'Ver 128 herramientas', ctaCourses: 'Cursos de inglés',
-    catalogHeading: 'Directorio de 128 herramientas IA',
-    coursesHeading: 'Cursos de inglés',
-    coursesSub: 'Niveles básico, intermedio y negocios',
-    c1: 'Conversación básica, frases y gramática.',
-    c2: 'Escucha, lectura, escritura y fluidez.',
-    c3: 'Reuniones, correos y presentaciones.',
-    mw: 'mes', extraHeading: '35 herramientas IA extra', extraSub: 'Herramientas destacadas',
-    contactTitle: 'Contacto', contactDesc: 'Escríbenos para consultas y cursos.',
-    desc: 'Enlace directo al sitio oficial.',
-    prices: ['Freemium', 'Pago', 'Abierto'],
-    cats: { all: 'Todo', writing: 'Texto', code: 'Código', design: 'Diseño', video: 'Video', research: 'Búsqueda', music: 'Música', marketing: 'Marketing', sales: 'Ventas', productivity: 'Trabajo' }
-  },
-  zh: {
-    navCatalog: '目录', navCourses: '课程', navExtra: '额外', navContact: '联系',
-    heroTitle: '128 款 AI 工具目录',
-    heroDesc: '按分类筛选，浏览 35 款额外工具与英语课程。',
-    ctaCatalog: '查看 128 工具', ctaCourses: '英语课程',
-    catalogHeading: '128 款 AI 工具目录',
-    coursesHeading: '英语课程',
-    coursesSub: '初级、中级与商务课程',
-    c1: '基础口语、日常表达和语法。',
-    c2: '听力、阅读、写作与流利沟通。',
-    c3: '商务会议、邮件与演示汇报。',
-    mw: '月', extraHeading: '35 款额外 AI 工具', extraSub: '精选工具',
-    contactTitle: '联系我们', contactDesc: '如有问题或报名课程请发送邮件。',
-    desc: '直达官方 AI 网站。',
-    prices: ['免费增值', '付费', '开放'],
-    cats: { all: '全部', writing: '写作', code: '编程', design: '设计', video: '视频', research: '研究', music: '音乐', marketing: '营销', sales: '销售', productivity: '效率' }
-  },
-  tr: {
-    navCatalog: 'Katalog', navCourses: 'Kurslar', navExtra: 'Ek', navContact: 'İletişim',
-    heroTitle: '128 AI Araç Kataloğu',
-    heroDesc: 'Kategoriye göre seçin, 35 ek araca ve kurslara bakın.',
-    ctaCatalog: '128 araca bak', ctaCourses: 'İngilizce kursları',
-    catalogHeading: '128 AI Araç Kataloğu',
-    coursesHeading: 'İngilizce Kursları',
-    coursesSub: 'Başlangıç, orta ve iş seviyeleri',
-    c1: 'Temel konuşma, günlük ifadeler ve gramer.',
-    c2: 'Dinleme, okuma, yazma ve akıcı iletişim.',
-    c3: 'İş toplantıları, e-posta ve sunumlar.',
-    mw: 'ay', extraHeading: '35 Ek AI Araç', extraSub: 'Seçilmiş araçlar',
-    contactTitle: 'İletişim', contactDesc: 'Sorular ve kurslar için e-posta gönderin.',
-    desc: 'Resmi AI sitesine doğrudan geçiş.',
-    prices: ['Freemium', 'Ücretli', 'Açık'],
-    cats: { all: 'Tümü', writing: 'Yazı', code: 'Kod', design: 'Tasarım', video: 'Video', research: 'Araştırma', music: 'Müzik', marketing: 'Pazarlama', sales: 'Satış', productivity: 'Verimlilik' }
+  const tools = Object.entries(categories).flatMap(([category, items]) =>
+    items.map(([name, domain]) => ({ name, category, description: descriptions[category], url: `https://${domain}` }))
+  );
+  const categoryFilter = document.getElementById("categoryFilter");
+  const toolGrid = document.getElementById("toolGrid");
+  const searchInput = document.getElementById("toolSearch");
+  const summary = document.getElementById("catalogSummary");
+  const emptyState = document.getElementById("emptyState");
+  let activeCategory = "All categories";
+
+  function renderCategories() {
+    const categoryNames = ["All categories", ...Object.keys(categories)];
+    categoryFilter.innerHTML = categoryNames.map((name) => {
+      const count = name === "All categories" ? tools.length : categories[name].length;
+      return `<button type="button" class="cat-btn${name === activeCategory ? " active" : ""}" data-category="${name}" aria-pressed="${name === activeCategory}">${name} <span>(${count})</span></button>`;
+    }).join("");
+    categoryFilter.querySelectorAll("button").forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.category;
+        renderCategories();
+        renderTools();
+      });
+    });
   }
-};
 
-var lang = 'az';
-var cat = 'all';
+  function renderTools() {
+    const query = searchInput.value.trim().toLowerCase();
+    const filtered = tools.filter((tool) => {
+      const inCategory = activeCategory === "All categories" || tool.category === activeCategory;
+      const matchesQuery = `${tool.name} ${tool.category} ${tool.description}`.toLowerCase().includes(query);
+      return inCategory && matchesQuery;
+    });
+    summary.textContent = `Showing ${filtered.length} of ${tools.length} tools`;
+    emptyState.hidden = filtered.length !== 0;
+    toolGrid.innerHTML = filtered.map((tool) => `
+      <a class="tool-item" href="${tool.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${tool.name}, opens in a new tab">
+        <div><div class="meta"><h3>${tool.name}</h3><span class="badge">${tool.category}</span></div><p>${tool.description}</p></div>
+        <div class="tool-foot">Visit official website ↗</div>
+      </a>`).join("");
+  }
 
-// Bütün alətləri tək siyahıya yığırıq
-var mainTools = [];
-CATS.slice(1).forEach(function (c) {
-  BY_CAT[c].forEach(function (pair) {
-    mainTools.push({ name: pair[0], url: 'https://' + pair[1], cat: c, p: mainTools.length % 3 });
-  });
-});
-
-// Əlavə bölmə: kataloqdan seçilmiş 35 alət
-var extraTools = mainTools.filter(function (_, i) { return i % 3 === 0; }).slice(0, 35);
-
-function renderList(elId, list) {
-  var d = TEXT[lang];
-  var box = document.getElementById(elId);
-  box.innerHTML = list.map(function (t) {
-    var cName = d.cats[t.cat];
-    return '<a class="tool-item" href="' + t.url + '" target="_blank" rel="noopener noreferrer">' +
-      '<div><div class="meta"><h3>' + t.name + '</h3>' +
-      '<span class="badge">' + cName + '</span></div>' +
-      '<p>' + d.desc + '</p></div>' +
-      '<div class="tool-foot"><span>' + d.prices[t.p] + '</span><span>' + cName + '</span></div>' +
-      '</a>';
-  }).join('');
-}
-
-function renderCats() {
-  var d = TEXT[lang];
-  var bar = document.getElementById('categoryFilter');
-  bar.innerHTML = CATS.map(function (k) {
-    var cnt = k === 'all' ? mainTools.length : mainTools.filter(function (x) { return x.cat === k; }).length;
-    var cls = k === cat ? 'cat-btn active' : 'cat-btn';
-    return '<button type="button" class="' + cls + '" data-c="' + k + '">' + d.cats[k] + ' (' + cnt + ')</button>';
-  }).join('');
-
-  bar.querySelectorAll('button').forEach(function (b) {
-    b.onclick = function () {
-      cat = b.getAttribute('data-c');
-      renderCats();
-      updateCatalog();
-    };
-  });
-}
-
-function updateCatalog() {
-  var d = TEXT[lang];
-  var items = cat === 'all' ? mainTools : mainTools.filter(function (x) { return x.cat === cat; });
-  document.getElementById('catalogSummary').textContent = d.cats[cat] + ' (' + items.length + ')';
-  renderList('toolGrid', items);
-}
-
-function applyLang(code) {
-  lang = TEXT[code] ? code : 'az';
-  var d = TEXT[lang];
-  document.documentElement.lang = lang;
-  document.title = 'ToolBazaar | ' + d.heroTitle;
-  Object.keys(d).forEach(function (k) {
-    var el = document.getElementById(k);
-    if (el && typeof d[k] === 'string') el.textContent = d[k];
-  });
-  document.querySelectorAll('.mw').forEach(function (el) { el.textContent = d.mw; });
-  renderCats();
-  updateCatalog();
-  renderList('extraGrid', extraTools);
-}
-
-document.getElementById('langSelect').onchange = function (e) {
-  applyLang(e.target.value);
-};
-
-applyLang('az');
+  searchInput.addEventListener("input", renderTools);
+  renderCategories();
+  renderTools();
 </script>
-
 </body>
 </html>
